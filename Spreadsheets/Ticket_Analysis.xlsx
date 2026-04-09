@@ -1,0 +1,31 @@
+Excel: VLOOKUP Syntax
+Used to pull the Ticket Created Date into the Feedbacks sheet.
+=VLOOKUP(
+    A2,                -- lookup_value: The unique ID (cms_id) in the Feedbacks row
+    ticket!$E:$B,      -- table_array: The range in the 'ticket' sheet starting from cms_id to created_at
+    2,                 -- col_index_num: The 2nd column in our selected range (which is created_at)
+    FALSE              -- [range_lookup]: Ensures we only pull data for an exact cms_id match
+)
+
+Excel: Date & Hour Logic Syntax
+Used in the Ticket sheet to create helper columns for performance analysis.
+=INT(
+    B2                 -- created_at: The full timestamp of when the ticket opened
+) = INT(
+    C2                 -- closed_at: The full timestamp of when the ticket closed
+)                      -- Returns TRUE if the integer (date) parts are identical
+Same Hour Logic:
+=AND(
+    INT(B2)=INT(C2),   -- Ensures the dates are the same first
+    HOUR(B2)=HOUR(C2)  -- Extracts the hour (0-23) from both timestamps to check for a match
+)
+
+
+Excel: Final Aggregation (Outlet-wise Count)
+Used to fetch the final summary counts per outlet.
+=COUNTIFS(
+    ticket!$D:$D,      -- criteria_range1: The outlet_id column in the ticket sheet
+    "Outlet_001",      -- criteria1: The specific outlet we are counting for
+    ticket!$F:$F,      -- criteria_range2: The "Same Day?" helper column
+    TRUE               -- criteria2: Only count if the result was TRUE
+)
